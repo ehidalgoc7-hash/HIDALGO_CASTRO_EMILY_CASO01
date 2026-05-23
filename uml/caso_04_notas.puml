@@ -1,0 +1,43 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Estudiante {
+    - _matricula: str
+    - _nombre: str
+    + matricula: str
+    + nombre: str
+}
+
+class Asignatura {
+    - _codigo: str
+    - _nombre: str
+    + codigo: str
+    + nombre: str
+}
+
+class Nota {
+    - _estudiante: Estudiante
+    - _asignatura: Asignatura
+    - _calificacion: float
+    + estudiante: Estudiante
+    + asignatura: Asignatura
+    + calificacion: float
+}
+
+class RegistroNotas {
+    - _estudiantes: list
+    - _asignaturas: list
+    - _notas: list
+    + agregar_estudiante(matricula: str, nombre: str): void
+    + agregar_asignatura(codigo: str, nombre: str): void
+    + registrar_nota(matricula: str, codigo_asignatura: str, calificacion: float): void
+    + promedio_estudiante(matricula: str): float
+    + obtener_notas_estudiante(matricula: str): list
+}
+
+RegistroNotas "1" *-- "0..*" Estudiante
+RegistroNotas "1" *-- "0..*" Asignatura
+RegistroNotas "1" *-- "0..*" Nota
+Nota "1" --> "1" Estudiante
+Nota "1" --> "1" Asignatura
+@enduml
